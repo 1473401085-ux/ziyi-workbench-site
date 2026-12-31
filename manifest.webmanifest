@@ -6,7 +6,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f4ef",
-  "theme_color": "#172b3d",
+  "theme_color": "#493368",
   "icons": [
     {
       "src": "./workbench-icon-192.png",
