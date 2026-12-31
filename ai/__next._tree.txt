@@ -2,4 +2,4 @@
 :HL["/ziyi-workbench-site/_next/static/css/6e9cca5a5e89f37c.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"section","t":"d","k":"ai","s":["_not-found","_global-error","apple-icon.png","favicon.ico"]},"h":96,"c":"$Q2"}]]
-0:{"b":"trR0EP-JVgRNlom5nJKrL","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"1fHJ78jfosUkqbC04xmJa","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
