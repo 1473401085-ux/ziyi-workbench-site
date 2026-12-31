@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人经营工作台制作指南</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3fa;color:#30243f;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:850px;margin:auto;padding:20px 16px 64px}header{background:linear-gradient(125deg,#38234f,#7651a4);color:#fff;border-radius:22px;padding:28px 22px}h1{line-height:1.25;font-size:clamp(26px,5vw,42px);margin:8px 0}header p{color:#e8dbf5}a{color:#684393}header a{display:inline-block;background:#f2d18c;color:#39254f;padding:10px 17px;border-radius:12px;text-decoration:none;font-weight:700}nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}nav a{padding:5px 12px;border:1px solid #ded3e8;border-radius:20px;background:white;text-decoration:none}section{background:#fff;border:1px solid #e4dceb;border-radius:18px;margin:14px 0;padding:18px 22px}h2,h3,h4{line-height:1.35;color:#503470}pre{background:#f1eaf7;border-radius:10px;padding:12px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}code{font-size:.9em}p,ul{overflow-wrap:anywhere}footer{color:#6b6077;font-size:13px}
+</style></head><body><main><header><div>通用模板 · 制作教程</div><h1>个人经营工作台</h1><p>在线阅读制作步骤、AI 提示词和功能设计，也可以下载可运行的通用前端模板。</p><a href="workbench-sharing-kit.zip" download>下载完整分享包 ZIP</a></header><nav><a href="#part0">制作步骤</a> <a href="#part1">AI 提示词</a> <a href="#part2">功能设计</a> <a href="#part3">分享检查</a></nav><section id="part0"><h2>个人经营工作台制作指南</h2>
+<p>这是一份通用教学模板。示例中的项目甲、项目乙、日期和金额均为虚构演示数据。使用前可以按自己的需求修改。</p>
+<h3>1. 先想清楚要解决什么</h3>
+<p>写下一个年度方向，再拆成季度重点、每周重点和今天能做的行动。把项目、任务、记录和成长练习放进同一个入口。建议先确定三到四个最常用场景，再逐步扩展。</p>
+<h3>2. 准备工具</h3>
+<ul>
+<li>电脑上的代码编辑器和终端</li>
+<li>Node.js 22.18 或更新版本及 npm</li>
+<li>一个 AI 编程助手，用于解释、修改和检查代码</li>
+<li>如需公开访问，再准备 GitHub 账号</li>
+</ul>
+<h3>3. 跑起模板</h3>
+<p>解压后进入「前端模板」目录，在终端依次执行</p>
+<pre><code>
+npm ci
+
+npm run dev
+
+</code></pre>
+<p>在浏览器打开 http://localhost:3000 。如果开发工具出现兼容问题，可以运行 <code>npm run dev -- --webpack</code>。</p>
+<p>首页中的项目甲、项目乙和日期只是示例。请在自己的工作台中编辑或新增记录。示例任务使用固定演示日期，可以在任务页选择对应日期查看。</p>
+<h3>4. 逐步搭建</h3>
+<p>1. 首页展示年度目标、季度重点、每周重点和今日任务。</p>
+<p>2. 任务页支持新增、编辑、日期调整、完成状态和删除。</p>
+<p>3. 事业页管理项目简介、目标、进度、下一步和关联记录。</p>
+<p>4. 记录页支持灵感、备忘、会议纪要、搜索和归档。会议行动项可手动加入任务。</p>
+<p>5. 成长页提供通用的学习、阅读、运动、音乐、技能和课程示例。进度由记录或确认状态计算。</p>
+<p>6. 正念练习先明确意图，再想象行动场景、识别阻碍并写下下一步。可保存为备忘并选择加入今日任务。</p>
+<p>7. AI 中心展示本地模拟复盘和教练对话，尚未连接真实模型。</p>
+<p>8. 本地保存使用浏览器存储。可导出 JSON 备份并检查文件，模板没有自动跨设备同步或备份导入功能。</p>
+<h3>5. 检查功能</h3>
+<pre><code>
+npm run lint
+
+npx tsc --noEmit
+
+npm test
+
+npm run build
+
+</code></pre>
+<p>在自己的测试数据中检查新增、编辑、确认删除、刷新保留、首页任务同步，以及手机宽度布局。</p>
+<h3>6. 发布静态网页</h3>
+<p>模板可导出静态文件。以下示例把站点路径设为 /my-workbench，请换成自己的仓库名。</p>
+<p>macOS 或 Linux 终端</p>
+<pre><code>
+WORKBENCH_STATIC_EXPORT=1 WORKBENCH_BASE_PATH=/my-workbench npx next build --webpack
+
+</code></pre>
+<p>Windows PowerShell</p>
+<pre><code>
+$env:WORKBENCH_STATIC_EXPORT=&quot;1&quot;
+
+$env:WORKBENCH_BASE_PATH=&quot;/my-workbench&quot;
+
+npx next build --webpack
+
+</code></pre>
+<p>构建结果在 out 目录。使用 GitHub Pages 时，可在独立的站点仓库中上传 out 里的文件和目录，保留目录结构，并在仓库 Settings → Pages 选择对应分支和根目录发布。仓库根目录需包含 index.html。包含 _next 目录时需保留空的 .nojekyll 文件。不要上传 node_modules、个人备份或本地配置。</p>
+<p>发布后打开 Pages 提供的网址检查首页和各子页面。手机可用 Safari 的「分享」→「添加到主屏幕」。不同浏览器和设备各自保存本地数据。代码更新通常可在原站点地址继续使用已有本地数据，清除站点数据或改变地址可能导致原数据不可见。</p>
+<h3>7. 个性化</h3>
+<p>在 src/lib/brand.ts 修改名称，在 public/workbench-icon.svg 和 src/components/icon.tsx 修改图标，并同步主屏幕 PNG、apple-icon.png 与 favicon.ico。首页文案在 src/components/dashboard.tsx，示例数据在 src/lib/workspace.ts，成长目标与计算规则在 src/lib/growth-model.ts，样式在 src/app/globals.css。</p>
+<p>当前年度收入目标为模板示例值，可在 dashboard.tsx 中调整目标金额及对应显示。项目名称在模板中为占位名称，可以在初始数据中修改并同步关联项目名称。</p>
+<p>发布前请逐项核对公开内容，使用虚构演示数据录屏。此模板不含原工作台浏览器数据、备份或真实账号信息。</p></section>
+<section id="part1"><h2>可复制的 AI 提示词</h2>
+<p>下面是根据制作步骤整理的通用提示词，可逐段复制给 AI 编程助手。它们是重建用提示词，并非私人聊天原文。</p>
+<h3>1. 项目启动</h3>
+<p>请帮我搭建一个中文个人经营工作台，使用 Next.js、TypeScript、Tailwind CSS，手机优先。页面包括首页、任务、项目、记录、成长和 AI 模拟中心。先检查现有目录，保留必要配置。使用虚构演示数据，暂不接数据库和真实 AI。直接修改代码并运行检查。</p>
+<h3>2. 页面交互</h3>
+<p>请检查各页面卡片是否能点击。使用弹窗实现详情、新增、编辑和确认删除。任务支持日期与完成状态，记录支持搜索、分类和归档，项目支持关联记录。首页今日任务和任务页共用一份数据。</p>
+<h3>3. 年度与每周重点</h3>
+<p>请为首页添加可编辑的季度重点和每周重点。支持删除前确认、删除后重新新增。删除重点时保留关联项目、任务和记录。用本地状态保存，刷新后保留。</p>
+<h3>4. 成长管理</h3>
+<p>请设计可替换的通用成长目标，分别支持按天去重、按完成项目计数、按自然周统计、按阶段确认和按课程完成统计。示例使用虚构目标和从零开始的进度，不使用任何真实个人计划。保留历史记录，进度上限为 100%。</p>
+<h3>5. 会议与正念</h3>
+<p>请在记录页增加会议纪要，包括议题、决定和行动项，允许用户主动创建关联任务。再加入一个三步正念练习，依次填写意图、行动场景、阻碍与下一步。练习可以保存为备忘，也可以创建今日任务。</p>
+<h3>6. 品牌和界面</h3>
+<p>请设计一套通用紫色主题，包含清晰的手机底部导航、简洁卡片和易读的进度条。用抽象几何图形作为原创示例图标，生成网页和手机主屏幕所需的图标与 manifest。不要使用真实姓名或个人标识。</p>
+<h3>7. 测试和发布</h3>
+<p>请运行 ESLint、TypeScript、测试和生产构建。检查动态路由的异步 params 与 Suspense。提供静态导出方式，适配 GitHub Pages 的仓库子路径。列出部署后的验证步骤，并说明本地数据和跨设备同步的限制。</p></section>
+<section id="part2"><h2>功能与数据设计</h2>
+<h3>页面结构</h3>
+<ul>
+<li>首页汇总年度目标、可编辑的季度与每周重点、今日任务、成长摘要。</li>
+<li>任务使用 ID、标题、日期、类型、所属区域和完成状态。</li>
+<li>项目保存名称、简介、目标、状态、进度和下一步。</li>
+<li>记录保存 ID、标题、正文、分类、标签、关联项目和状态。会议纪要附加议题、决定和行动项。</li>
+<li>成长模块分别记录日常练习、书籍、阶段和课程，历史事件用于回看。</li>
+<li>正念练习保存为备忘，可选择创建一条任务。</li>
+<li>AI 中心仅模拟交互，复盘摘要按本地任务计算。</li>
+</ul>
+<h3>数据流</h3>
+<p>页面通过 WorkspaceProvider 读取和更新共享状态。业务操作放在 src/lib 下的纯函数中，便于测试。浏览器 localStorage 保存 JSON，备份按钮可下载当前数据。</p>
+<p>任务日期使用设备本地日期。成长统计按自然日、自然年或周一至周日计算。删除重点会保留项目和任务。模板不连接数据库，不提供账号、云同步或真实 AI。</p>
+<h3>目录</h3>
+<ul>
+<li>src/app 页面、布局和样式</li>
+<li>src/components 界面与交互组件</li>
+<li>src/lib 类型、演示数据和业务计算</li>
+<li>public 图标与网页应用清单</li>
+<li>tests 基础逻辑测试</li>
+</ul></section>
+<section id="part3"><h2>分享前检查</h2>
+<ul>
+<li>将品牌名称、图标和示例替换为你自己的内容。</li>
+<li>只用虚构数据演示，逐页检查录屏和截图。</li>
+<li>分享源码前检查项目文件、文档和示例，不打包浏览器备份、个人记录、账号信息或本地配置。</li>
+<li>不要打包 node_modules、.next、out 或 Git 历史。</li>
+<li>确认站点和仓库公开后，访问者可以查看发布的网页与公开文件。</li>
+<li>页面数据保存在各自浏览器中，跨设备暂不自动同步。</li>
+<li>本包只提供本地模拟 AI 和手动会议纪要，不包含真实模型服务或录音转写。</li>
+</ul></section><footer>示例均为虚构内容。数据保存在各自浏览器，AI 交互为本地模拟。</footer></main></body></html>
